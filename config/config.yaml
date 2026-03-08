@@ -1,0 +1,46 @@
+# Bitcoin Mining Pool Configuration
+# ==================================
+
+# Pool Server Settings
+pool:
+  host: "0.0.0.0"
+  port: 3333
+  max_connections: 1000
+  timeout: 300
+  diff_minimum: 0.0001
+  diff_target: 0.001
+
+# Bitcoin Node RPC Settings
+bitcoin:
+  rpc_host: "127.0.0.1"
+  rpc_port: 8332
+  rpc_user: "bitcoin"
+  rpc_password: "miningpool2024"
+  network: "mainnet"  # mainnet, testnet, regtest
+  # If no node available, use simulation mode
+  simulation_mode: true
+
+# Database Settings
+database:
+  type: "sqlite"  # sqlite, redis, postgres
+  sqlite_path: "./data/mining_pool.db"
+  redis_host: "localhost"
+  redis_port: 6379
+  redis_db: 0
+
+# Pool Wallet (for block rewards)
+wallet:
+  address: "1LDkwJs9whVa2iTh8LRsThDrCympoM9QXN"
+  fee_percent: 1.0  # Pool fee percentage
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/pool.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Monitoring
+monitoring:
+  enabled: true
+  prometheus_port: 9090
